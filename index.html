@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Formulaires Gaming</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Formulaire de contact -->
+<section class="form-section">
+  <h2 class="section-title">Formulaire de Contact</h2>
+  <form class="contact-form">
+    <label for="prenom">Prénom</label>
+    <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required />
+<br>
+    <label for="nom">Nom</label>
+    <input type="text" id="nom" name="nom" placeholder="Votre nom" required />
+<br>
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="exemple@domaine.com" required />
+<br>
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="4" placeholder="Votre message" required></textarea>
+<br>
+    <button type="submit">Envoyer</button>
+  </form>
+</section>
+
+<!-- Formulaire d'inscription -->
+<section class="form-section">
+  <h2 class="section-title">Inscription au Site</h2>
+  <form class="signup-form">
+    <label for="username">Nom d'utilisateur</label>
+    <input type="text" id="username" name="username" placeholder="Choisissez un nom d'utilisateur" required />
+<br>
+    <label for="password">Mot de passe</label>
+    <input type="password" id="password" name="password" placeholder="Votre mot de passe" required />
+<br>
+    <label for="signup-email">Email</label>
+    <input type="email" id="signup-email" name="signup-email" placeholder="exemple@domaine.com" required />
+<br>
+    <label>
+      <input type="checkbox" name="conditions" required />
+      J'accepte les conditions d'utilisation
+    </label>
+<br>
+    <button type="submit">S'inscrire</button>
+  </form>
+</section>
+<br>
+<!-- Formulaire de commande de pizza -->
+<section class="form-section">
+  <h2 class="section-title">Commander une Pizza</h2>
+  <form class="pizza-form">
+    <label for="nom">Nom</label>
+    <input type="text" id="nom" name="nom" placeholder="Votre nom" required />
+<br>
+    <p>Taille de la pizza</p>
+    <label><input type="radio" name="taille" value="petite" required /> Petite</label>
+    <label><input type="radio" name="taille" value="moyenne" /> Moyenne</label>
+    <label><input type="radio" name="taille" value="grande" /> Grande</label>
+
+    <p>Garnitures</p>
+    <label><input type="checkbox" name="garnitures" value="fromage" /> Fromage</label>
+    <label><input type="checkbox" name="garnitures" value="pepperoni" /> Pepperoni</label>
+    <label><input type="checkbox" name="garnitures" value="champignons" /> Champignons</label>
+    <label><input type="checkbox" name="garnitures" value="olives" /> Olives</label>
+
+    <p>Boissons</p>
+    <select name="boisson" required>
+      <option value="">--Choisissez une boisson--</option>
+      <option value="coca">Coca-Cola</option>
+      <option value="fanta">Fanta</option>
+      <option value="eau">Eau</option>
+      <option value="biere">Bière</option>
+    </select>
+<br>
+    <label for="commentaires">Commentaires</label>
+    <textarea id="commentaires" name="commentaires" rows="3" placeholder="Vos commentaires..."></textarea>
+<br>
+    <button type="submit">Commander</button>
+  </form>
+</section>
+</body>
+</html>

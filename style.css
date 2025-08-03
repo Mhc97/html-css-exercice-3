@@ -1,0 +1,200 @@
+/* ========================================================================
+   styles-gaming.css — thème gaming néon + commentaires explicatifs
+   ======================================================================== */
+
+/* 1) Import de la police Pixel Gaming rétro (Press Start 2P) via Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* 2) Variables de couleur néon / cyberpunk */
+:root {
+  /* Fond noir profond pour contraste maximum */
+  --bg-dark: #0A0A0A;
+  /* Couleurs néon : cyan vibrant, violet fluorescent, rose carmin */
+  --neon-cyan: #00E5FF;
+  --neon-violet: #D400F5;
+  --neon-magenta: #FF00CC;
+  --neon-green: #64FFDA;
+  /* Texte clair pour lisibilité sur fond sombre */
+  --text-light: #E0E0E0;
+  /* Ombre légère pour effet “néon diffus” */
+  --shadow-glow: rgba(0, 229, 255, 0.6);
+  /* Vitesse des transitions */
+  --speed: 0.2s;
+}
+
+/* Style global du corps : centré, sombre, typographie gaming */
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: 'Press Start 2P', monospace;
+  margin: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Titre principal avec néons vibrants */
+h2 {
+  color: var(--neon-green);
+  font-size: 1.8rem;
+  margin-bottom: 24px;
+  text-align: center;
+  /* Glow double pour effet arcade */
+  text-shadow:
+    0 0 8px var(--neon-green),
+    0 0 16px var(--neon-green);
+}
+
+/* Carte (type Tinder / profil) */
+.card-container {
+  position: relative;
+  width: 90%;
+  max-width: 360px;
+  height: 520px;
+}
+
+/* Carte principale : fond gradient nuit, coins arrondis, glow animé */
+.card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0E0E0E 0%, #1A1A1A 100%);
+  border-radius: 24px;
+  box-shadow: 0 0 16px var(--shadow-glow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: transform var(--speed), box-shadow var(--speed);
+  cursor: grab;
+}
+
+/* Effet hover / actif : élévation, glow plus intense */
+.card:hover,
+.card:active {
+  transform: scale(1.03);
+  box-shadow:
+    0 0 16px var(--neon-cyan),
+    0 0 32px var(--neon-cyan);
+}
+
+/* Photo de profil : cercle néon, halo, bordure lumineuse */
+.card img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--neon-cyan);
+  margin-bottom: 24px;
+  box-shadow:
+    0 0 8px var(--neon-cyan),
+    0 0 16px var(--neon-cyan);
+}
+
+/* Nom ou titre dans la carte */
+.card h3 {
+  font-size: 1.6em;
+  color: var(--neon-magenta);
+  margin: 12px 0;
+  text-shadow:
+    0 0 4px var(--neon-magenta),
+    0 0 8px var(--neon-violet);
+}
+
+/* Description ou infos supplémentaires */
+.card p {
+  font-size: 1em;
+  color: var(--text-light);
+  text-align: center;
+  margin: 8px 0;
+  line-height: 1.4;
+  max-width: 90%;
+}
+
+/* Barre d’actions (boutons Like / Dislike) */
+.actions {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin-top: auto;
+  padding-bottom: 8px;
+}
+
+/* Style commun pour bouton rond néon */
+.btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.8em;
+  cursor: pointer;
+  outline: none;
+  transition: all var(--speed);
+  box-shadow:
+    0 0 8px rgba(65, 18, 18, 0.5),
+    0 0 16px rgba(0,0,0,0.5);
+  background-color: rgba(0, 0, 0, 0.4);
+  color: var(--text-light);
+}
+
+/* Bouton “refuser” avec glow rouge vif */
+.btn-dislike {
+  color: var(--neon-magenta);
+  box-shadow:
+    0 0 8px var(--neon-magenta),
+    0 0 16px var(--neon-magenta);
+}
+
+.btn-dislike:hover {
+  background-color: rgba(212, 0, 245, 0.3);
+  color: var(--bg-dark);
+  box-shadow:
+    0 0 16px var(--neon-magenta),
+    0 0 32px var(--neon-magenta);
+  transform: scale(1.1);
+}
+
+/* Bouton “adopter” avec glow cyan intense */
+.btn-like {
+  color: var(--neon-cyan);
+  box-shadow:
+    0 0 8px var(--neon-cyan),
+    0 0 16px var(--neon-cyan);
+}
+
+.btn-like:hover {
+  background-color: rgba(0, 229, 255, 0.3);
+  color: var(--bg-dark);
+  box-shadow:
+    0 0 16px var(--neon-cyan),
+    0 0 32px var(--neon-cyan);
+  transform: scale(1.1);
+}
+
+/* Responsive mobile */
+@media(max-width: 400px) {
+  .card {
+    padding: 16px;
+    height: 480px;
+  }
+  .actions {
+    margin-top: 16px;
+    padding-bottom: 0;
+  }
+  .btn {
+    width: 56px;
+    height: 56px;
+    font-size: 1.5em;
+  }
+  .card img {
+    width: 140px;
+    height: 140px;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+
